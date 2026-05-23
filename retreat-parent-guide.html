@@ -1,0 +1,799 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>중고등부 수련회 · 학부모 안내</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css">
+<style>
+  :root{
+    --ink:#0e2230;
+    --paper:#eef5fa;
+    --sky:#bcdcef;
+    --cream:#f6fafc;
+    --gold:#2b8fb8;
+    --gold-deep:#1c6a8e;
+    --moss:#1d4a63;
+    --moss-deep:#0c2d40;
+    --line:#b2cfdf;
+    --muted:#5a7283;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    font-family:'Pretendard',sans-serif;
+    background:var(--sky);
+    color:var(--ink);
+    line-height:1.75;
+    -webkit-font-smoothing:antialiased;
+  }
+  .serif{font-family:'Pretendard',sans-serif;}
+
+  /* ---------- top bar ---------- */
+  header{
+    position:sticky;top:0;z-index:100;
+    background:rgba(12,45,64,0.98);
+    border-bottom:1px solid rgba(43,143,184,0.4);
+    backdrop-filter:blur(6px);
+  }
+  .bar-top{
+    display:flex;align-items:center;
+    padding:14px 28px 12px;
+  }
+  .brand{display:flex;flex-direction:column;line-height:1.25;cursor:pointer;}
+  .brand .kicker{
+    font-size:.62rem;letter-spacing:.32em;color:var(--gold);
+    text-transform:uppercase;font-weight:500;
+  }
+  .brand .name{
+    font-family:'Pretendard',sans-serif;font-weight:700;
+    font-size:1.18rem;color:var(--cream);
+  }
+  /* ---------- tabs ---------- */
+  nav{
+    display:flex;gap:2px;flex-wrap:wrap;
+    padding:0 18px 4px;
+  }
+  .tab{
+    color:#bcd2de;background:none;border:none;cursor:pointer;
+    font-family:inherit;font-size:.84rem;letter-spacing:.02em;
+    padding:10px 16px;border-radius:3px 3px 0 0;
+    border-bottom:2px solid transparent;transition:.18s;
+  }
+  .tab:hover{color:var(--cream);background:rgba(43,143,184,0.18);}
+  .tab.active{
+    color:var(--cream);background:var(--cream);color:var(--moss-deep);
+    border-bottom-color:var(--gold);font-weight:700;
+  }
+
+  /* ---------- panels ---------- */
+  main{max-width:980px;margin:0 auto;padding:48px 24px 40px;}
+  .section{display:none;}
+  .section.active{display:block;animation:fade .4s ease;}
+  @keyframes fade{from{opacity:0;transform:translateY(14px);}to{opacity:1;transform:none;}}
+
+  .section-head{
+    text-align:center;margin-bottom:32px;
+  }
+  .section-head .eyebrow{
+    font-size:.7rem;letter-spacing:.32em;color:var(--gold-deep);
+    text-transform:uppercase;font-weight:500;
+  }
+  .section-head h2{
+    font-family:'Pretendard',sans-serif;font-weight:700;
+    font-size:clamp(1.7rem,4vw,2.3rem);color:var(--moss-deep);
+    margin-top:6px;
+  }
+  .section-head .rule{
+    width:54px;height:2px;background:var(--gold);
+    margin:14px auto 0;
+  }
+
+  .card{
+    background:var(--paper);border:1px solid var(--line);
+    border-radius:4px;padding:30px 32px;
+    box-shadow:0 14px 34px -22px rgba(12,45,64,0.5);
+  }
+  @media(max-width:560px){.card{padding:22px 18px;}}
+  .card p{margin-bottom:10px;color:#27424f;}
+
+  /* hero section (intro tab) */
+  .hero-card{
+    text-align:center;
+    background:linear-gradient(180deg,#0c2d40,#1d4a63);
+    color:var(--cream);padding:54px 30px;
+  }
+  .hero-card .label{
+    font-size:.7rem;letter-spacing:.36em;color:var(--gold);
+    text-transform:uppercase;
+  }
+  .hero-card h1{
+    font-family:'Pretendard',sans-serif;font-weight:700;
+    font-size:clamp(2rem,5vw,3rem);line-height:1.35;margin-top:16px;
+  }
+  .hero-card .sub{
+    font-family:'Pretendard',sans-serif;color:var(--gold);
+    font-size:1.15rem;margin-top:10px;
+  }
+  .verse{
+    margin:30px auto 0;max-width:520px;color:#c3d8e3;
+    font-family:'Pretendard',sans-serif;font-weight:300;font-size:1rem;
+    letter-spacing:.01em;
+    border-top:1px solid rgba(43,143,184,0.4);
+    border-bottom:1px solid rgba(43,143,184,0.4);
+    padding:18px 10px;
+  }
+  .verse cite{display:block;font-style:normal;font-size:.76rem;
+    letter-spacing:.18em;color:var(--gold);margin-top:10px;}
+
+  .info-grid{
+    display:grid;grid-template-columns:auto 1fr;gap:0;
+    border-top:1px solid var(--line);
+  }
+  .info-grid dt{
+    padding:13px 18px 13px 0;font-weight:700;color:var(--moss);
+    border-bottom:1px solid var(--line);font-size:.94rem;white-space:nowrap;
+  }
+  .info-grid dd{
+    padding:13px 0;border-bottom:1px solid var(--line);
+    color:#27424f;font-size:.96rem;
+  }
+
+  .day-block{
+    border-left:3px solid var(--gold);
+    padding:6px 0 6px 18px;margin-bottom:22px;
+  }
+  .day-block:last-child{margin-bottom:0;}
+  .day-block .day-tag{
+    font-size:.72rem;letter-spacing:.18em;color:var(--gold-deep);
+    font-weight:700;text-transform:uppercase;
+  }
+  .day-block h4{
+    font-family:'Pretendard',sans-serif;font-size:1.15rem;
+    color:var(--ink);margin:2px 0 6px;
+  }
+  .day-block .detail{font-size:.92rem;color:var(--muted);}
+
+  .purpose-card{
+    display:flex;gap:14px;padding:16px 0;
+    border-bottom:1px dashed var(--line);
+  }
+  .purpose-card:last-child{border-bottom:none;}
+  .purpose-card .kw{
+    font-family:'Pretendard',sans-serif;font-weight:700;font-size:1.08rem;
+    color:var(--gold-deep);min-width:112px;
+  }
+  .purpose-card .desc{font-size:.94rem;color:#27424f;}
+
+  .pack-cols{display:grid;grid-template-columns:1fr 1fr 1fr;gap:22px;}
+  @media(max-width:680px){.pack-cols{grid-template-columns:1fr;}}
+  .pack-col h4{
+    font-family:'Pretendard',sans-serif;font-size:1.02rem;margin-bottom:10px;
+    padding-bottom:6px;border-bottom:2px solid var(--gold);color:var(--moss);
+  }
+  .pack-col.avoid h4{border-color:#b0463a;color:#b0463a;}
+  .pack-col ul{list-style:none;}
+  .pack-col li{
+    font-size:.89rem;padding:5px 0 5px 18px;position:relative;color:#27424f;
+  }
+  .pack-col li::before{
+    content:"·";position:absolute;left:4px;color:var(--gold);
+    font-weight:700;font-size:1.1rem;line-height:1;
+  }
+  .pack-col.avoid li::before{content:"×";font-size:.8rem;color:#b0463a;}
+
+  .notice-list{counter-reset:n;list-style:none;}
+  .notice-list li{
+    counter-increment:n;position:relative;
+    padding:14px 0 14px 46px;border-bottom:1px solid var(--line);
+    font-size:.94rem;color:#27424f;
+  }
+  .notice-list li:last-child{border-bottom:none;}
+  .notice-list li::before{
+    content:counter(n);position:absolute;left:0;top:13px;
+    width:30px;height:30px;background:var(--moss);color:var(--cream);
+    border-radius:50%;display:flex;align-items:center;justify-content:center;
+    font-size:.84rem;font-weight:700;font-family:'Pretendard',sans-serif;
+  }
+  .map-note{
+    margin-top:14px;font-size:.84rem;color:var(--muted);
+    background:var(--cream);border:1px dashed var(--line);
+    padding:12px 16px;border-radius:4px;
+  }
+  .map-link{
+    display:inline-block;margin-top:12px;font-size:.86rem;
+    color:var(--gold-deep);text-decoration:none;font-weight:500;
+    border-bottom:1px solid var(--gold);padding-bottom:1px;
+  }
+  .map-link:hover{color:var(--moss);}
+
+  .closing-note{
+    margin-top:26px;text-align:center;
+    background:linear-gradient(180deg,#0c2d40,#1d4a63);
+    color:#dce8ef;padding:34px 26px;border-radius:4px;
+  }
+  .closing-note .label{
+    font-size:.68rem;letter-spacing:.3em;color:var(--gold);
+    text-transform:uppercase;
+  }
+  .closing-note p{
+    font-family:'Pretendard',sans-serif;font-size:1.1rem;
+    margin-top:12px;line-height:1.85;color:#dce8ef;
+  }
+  .contact-row{
+    margin-top:20px;display:flex;gap:28px;justify-content:center;
+    flex-wrap:wrap;font-size:.84rem;color:#bcd2de;
+  }
+  .contact-row b{color:var(--gold);font-weight:500;}
+
+  footer{
+    text-align:center;padding:30px 20px 46px;
+    font-size:.74rem;color:var(--muted);letter-spacing:.04em;
+  }
+
+  /* ---------- timetable ---------- */
+  .timetable{
+    width:100%;border-collapse:collapse;margin-top:6px;
+    font-size:.88rem;
+  }
+  .timetable th{
+    background:var(--moss);color:var(--cream);
+    font-weight:500;font-size:.78rem;letter-spacing:.04em;
+    padding:9px 10px;text-align:left;
+  }
+  .timetable td{
+    padding:9px 10px;border-bottom:1px solid var(--line);
+    color:#27424f;vertical-align:top;
+  }
+  .timetable .time{
+    font-family:'Pretendard',sans-serif;font-weight:700;
+    color:var(--gold-deep);white-space:nowrap;
+  }
+  .timetable tr.key td{background:rgba(43,143,184,0.14);}
+  .timetable tr.key .prog{font-weight:700;color:var(--moss-deep);}
+  .timetable .note{font-size:.8rem;color:var(--muted);}
+  @media(max-width:560px){
+    .timetable{font-size:.8rem;}
+    .timetable th,.timetable td{padding:7px 6px;}
+  }
+  .day-nav{
+    display:flex;gap:8px;margin-bottom:20px;flex-wrap:wrap;
+  }
+  .day-pill{
+    background:var(--cream);border:1px solid var(--line);
+    color:var(--muted);cursor:pointer;font-family:inherit;
+    font-size:.84rem;padding:8px 16px;border-radius:20px;transition:.18s;
+  }
+  .day-pill:hover{border-color:var(--gold);color:var(--moss);}
+  .day-pill.active{
+    background:var(--moss);color:var(--cream);border-color:var(--moss);
+    font-weight:500;
+  }
+  .day-view{display:none;}
+  .day-view.active{display:block;animation:fade .35s ease;}
+  .day-title{
+    font-family:'Pretendard',sans-serif;font-size:1.2rem;
+    color:var(--moss-deep);margin-bottom:4px;
+  }
+  .day-desc{font-size:.9rem;color:var(--muted);margin-bottom:14px;}
+
+  /* curriculum */
+  .pillar{
+    display:flex;gap:14px;padding:14px 0;
+    border-bottom:1px dashed var(--line);
+  }
+  .pillar:last-child{border-bottom:none;}
+  .pillar .pk{
+    font-family:'Pretendard',sans-serif;font-weight:700;font-size:1.02rem;
+    color:var(--gold-deep);min-width:130px;
+  }
+  .pillar .pd{font-size:.92rem;color:#27424f;}
+  .lecture{
+    border:1px solid var(--line);border-radius:4px;
+    padding:18px 20px;margin-bottom:14px;background:var(--cream);
+  }
+  .lecture:last-child{margin-bottom:0;}
+  .lecture .lday{
+    font-size:.72rem;letter-spacing:.16em;color:var(--gold-deep);
+    font-weight:700;text-transform:uppercase;
+  }
+  .lecture h4{
+    font-family:'Pretendard',sans-serif;font-size:1.1rem;
+    color:var(--ink);margin:3px 0 8px;
+  }
+  .lecture .verse-line{
+    font-family:'Pretendard',sans-serif;font-weight:500;
+    font-size:.9rem;color:var(--moss);
+    border-left:2px solid var(--gold);padding-left:12px;margin-bottom:8px;
+  }
+  .lecture .lgoal{font-size:.9rem;color:#27424f;}
+  .lecture .lgoal b{color:var(--moss);font-weight:700;}
+  .subhead{
+    font-family:'Pretendard',sans-serif;font-size:1.05rem;
+    color:var(--moss-deep);margin:22px 0 10px;
+    padding-bottom:5px;border-bottom:1px solid var(--line);
+  }
+
+  /* ---------- main page menu ---------- */
+  .welcome{
+    text-align:center;max-width:620px;margin:30px auto 8px;
+    color:#27424f;font-size:.98rem;line-height:1.85;
+  }
+  .menu-label{
+    text-align:center;font-size:.7rem;letter-spacing:.3em;
+    color:var(--gold-deep);text-transform:uppercase;
+    margin:36px 0 16px;
+  }
+  .menu-grid{
+    display:grid;grid-template-columns:repeat(3,1fr);gap:14px;
+  }
+  @media(max-width:680px){.menu-grid{grid-template-columns:1fr 1fr;}}
+  @media(max-width:420px){.menu-grid{grid-template-columns:1fr;}}
+  .menu-card{
+    background:var(--paper);border:1px solid var(--line);
+    border-radius:4px;padding:22px 18px;cursor:pointer;
+    font-family:inherit;text-align:left;
+    transition:transform .18s,box-shadow .18s,border-color .18s;
+    display:flex;flex-direction:column;gap:6px;
+  }
+  .menu-card:hover{
+    transform:translateY(-3px);border-color:var(--gold);
+    box-shadow:0 16px 32px -20px rgba(12,45,64,0.55);
+  }
+  .menu-card .mc-num{
+    font-family:'Pretendard',sans-serif;font-size:.82rem;
+    color:var(--gold-deep);font-weight:700;letter-spacing:.1em;
+  }
+  .menu-card .mc-title{
+    font-family:'Pretendard',sans-serif;font-weight:700;
+    font-size:1.12rem;color:var(--moss-deep);
+  }
+  .menu-card .mc-desc{font-size:.83rem;color:var(--muted);line-height:1.6;}
+  .menu-card .mc-go{
+    margin-top:auto;font-size:.78rem;color:var(--gold-deep);
+    font-weight:500;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="bar-top">
+    <div class="brand" id="homeBtn" title="홈으로">
+      <span class="kicker">학부모 안내</span>
+      <span class="name">중고등부 여름 수련회</span>
+    </div>
+  </div>
+  <nav id="tabs">
+    <button class="tab" data-target="info">기본 정보</button>
+    <button class="tab" data-target="purpose">수련회 목적</button>
+    <button class="tab" data-target="curriculum">교육 내용</button>
+    <button class="tab" data-target="schedule">일정</button>
+    <button class="tab" data-target="packing">준비물</button>
+    <button class="tab" data-target="venue">장소</button>
+    <button class="tab" data-target="depart">출발지</button>
+    <button class="tab" data-target="parents">학부모님께</button>
+  </nav>
+</header>
+
+<main>
+
+  <!-- INTRO -->
+  <section class="section active" id="intro">
+    <div class="card hero-card">
+      <div class="label">2박 3일 · 신앙 수련회</div>
+      <h1>하나님 나라,<br>하나님의 방식으로</h1>
+      <div class="sub">중고등부 여름 수련회</div>
+      <div class="verse serif">
+        “너희는 이 세대를 본받지 말고<br>오직 마음을 새롭게 함으로 변화를 받아”
+        <cite>로마서 12:2</cite>
+      </div>
+    </div>
+    <p class="welcome">
+      자녀를 수련회에 보내시는 학부모님을 환영합니다. 이 페이지에서 수련회의 목적과 일정, 준비물, 장소 등 필요한 모든 안내를 확인하실 수 있습니다. 아래 항목을 누르거나 상단 메뉴를 이용해 주십시오.
+    </p>
+
+    <div class="menu-label">안내 항목</div>
+    <div class="menu-grid">
+      <button class="menu-card" data-go="info">
+        <span class="mc-num">01</span>
+        <span class="mc-title">기본 정보</span>
+        <span class="mc-desc">대상 · 기간 · 규모 · 주제</span>
+        <span class="mc-go">자세히 보기 →</span>
+      </button>
+      <button class="menu-card" data-go="purpose">
+        <span class="mc-num">02</span>
+        <span class="mc-title">수련회 목적</span>
+        <span class="mc-desc">알기 · 느끼기 · 살기, 교리 4기둥</span>
+        <span class="mc-go">자세히 보기 →</span>
+      </button>
+      <button class="menu-card" data-go="curriculum">
+        <span class="mc-num">03</span>
+        <span class="mc-title">교육 내용</span>
+        <span class="mc-desc">교리 강의와 저녁 집회 안내</span>
+        <span class="mc-go">자세히 보기 →</span>
+      </button>
+      <button class="menu-card" data-go="schedule">
+        <span class="mc-num">04</span>
+        <span class="mc-title">일정</span>
+        <span class="mc-desc">1·2·3일차 시간별 일정표</span>
+        <span class="mc-go">자세히 보기 →</span>
+      </button>
+      <button class="menu-card" data-go="packing">
+        <span class="mc-num">05</span>
+        <span class="mc-title">준비물</span>
+        <span class="mc-desc">필수 · 권장 · 가져오지 말 것</span>
+        <span class="mc-go">자세히 보기 →</span>
+      </button>
+      <button class="menu-card" data-go="venue">
+        <span class="mc-num">06</span>
+        <span class="mc-title">장소</span>
+        <span class="mc-desc">새문안수양관 위치와 연락처</span>
+        <span class="mc-go">자세히 보기 →</span>
+      </button>
+      <button class="menu-card" data-go="depart">
+        <span class="mc-num">07</span>
+        <span class="mc-title">출발지</span>
+        <span class="mc-desc">버스 집결 장소와 유의사항</span>
+        <span class="mc-go">자세히 보기 →</span>
+      </button>
+      <button class="menu-card" data-go="parents">
+        <span class="mc-num">08</span>
+        <span class="mc-title">학부모님께</span>
+        <span class="mc-desc">협조 부탁드리는 말씀</span>
+        <span class="mc-go">자세히 보기 →</span>
+      </button>
+    </div>
+  </section>
+
+  <!-- 기본 정보 -->
+  <section class="section" id="info">
+    <div class="section-head">
+      <div class="eyebrow">Information</div>
+      <h2>수련회 기본 정보</h2>
+      <div class="rule"></div>
+    </div>
+    <div class="card">
+      <dl class="info-grid">
+        <dt>대 상</dt><dd>중고등부 학생 (만 14~18세)</dd>
+        <dt>기 간</dt><dd>2박 3일</dd>
+        <dt>규 모</dt><dd>30명 이상</dd>
+        <dt>주 제</dt><dd>하나님 나라, 하나님의 방식으로</dd>
+      </dl>
+    </div>
+  </section>
+
+  <!-- 수련회 목적 -->
+  <section class="section" id="purpose">
+    <div class="section-head">
+      <div class="eyebrow">Purpose</div>
+      <h2>수련회의 목적</h2>
+      <div class="rule"></div>
+    </div>
+    <div class="card">
+      <p>이번 수련회는 단순한 캠프가 아닙니다. 자녀들이 신앙의 뿌리를 세우고, 하나님을 실제로 만나며, 일상으로 돌아와서도 하나님의 방식으로 살아갈 수 있도록 돕는 소중한 시간입니다.</p>
+      <div style="margin-top:14px;">
+        <div class="purpose-card">
+          <span class="kw">알기 (Know)</span>
+          <span class="desc">세상의 방식과 하나님 나라의 방식이 어떻게 다른지, 개혁주의 교리를 통해 이해합니다.</span>
+        </div>
+        <div class="purpose-card">
+          <span class="kw">느끼기 (Feel)</span>
+          <span class="desc">저녁 예배를 통해 하나님의 임재를 실제로 체험하고, 가슴으로 하나님을 만납니다.</span>
+        </div>
+        <div class="purpose-card">
+          <span class="kw">살기 (Live)</span>
+          <span class="desc">수련회 이후 일상에서 하나님의 방식으로 선택하고 행동하는 삶을 훈련합니다.</span>
+        </div>
+      </div>
+      <div class="subhead">개혁주의 교리 4기둥</div>
+      <p style="font-size:.9rem;color:var(--muted);margin-bottom:6px;">수련회 전체를 관통하는 신앙의 뼈대입니다.</p>
+      <div class="pillar">
+        <span class="pk">하나님의 주권</span>
+        <span class="pd">모든 것의 주인은 하나님이시며, 역사와 개인의 삶을 친히 다스리십니다.</span>
+      </div>
+      <div class="pillar">
+        <span class="pk">인간의 전적 타락</span>
+        <span class="pd">인간은 스스로의 방식으로는 승리할 수 없으며, 세상의 방식은 결국 공허합니다.</span>
+      </div>
+      <div class="pillar">
+        <span class="pk">은혜로운 구속</span>
+        <span class="pd">예수 그리스도의 십자가만이 진정한 승리의 길이며, 복음이 세상의 모든 방식을 이깁니다.</span>
+      </div>
+      <div class="pillar">
+        <span class="pk">성화와 순종</span>
+        <span class="pd">구원받은 자는 날마다 하나님의 방식으로 변화되며, 그것이 진정한 승리의 삶입니다.</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- 교육 내용 (커리큘럼) -->
+  <section class="section" id="curriculum">
+    <div class="section-head">
+      <div class="eyebrow">Curriculum</div>
+      <h2>교육 내용 안내</h2>
+      <div class="rule"></div>
+    </div>
+    <div class="card">
+      <p>이 수련회는 단순히 지식을 전달하는 캠프가 아닙니다. 개혁주의 교리의 뼈대 위에, 살아계신 하나님을 실제로 만나는 체험이 함께 흐릅니다. 낮에는 머리로 배우고, 저녁에는 가슴으로 만납니다.</p>
+      <div class="subhead">교리 강의 (낮 시간)</div>
+      <p style="font-size:.9rem;color:var(--muted);margin-bottom:12px;">하루 동안 자녀들이 배우게 될 교리 강의의 주제와 중심 말씀입니다.</p>
+
+      <div class="lecture">
+        <span class="lday">1일차 · 강의 1</span>
+        <h4>하나님의 주권 — 세상의 왕 vs. 하나님의 왕</h4>
+        <p class="verse-line">“땅과 거기 충만한 것과 세계와 그 안에 거하는 자들은 다 여호와의 것이로다” (시 24:1)</p>
+        <p class="lgoal"><b>배움의 목표</b> — 세상의 방식이 하나의 ‘왕국 체계’임을 인식하고, 하나님의 주권이 그것을 완전히 초월함을 이해합니다. 다니엘처럼 하나님의 방식을 선택하는 삶을 생각해 봅니다.</p>
+      </div>
+
+      <div class="lecture">
+        <span class="lday">2일차 · 강의 2</span>
+        <h4>인간의 전적 타락 — 왜 세상의 방식은 무너지는가</h4>
+        <p class="verse-line">“만물보다 거짓되고 심히 부패한 것은 마음이라” (렘 17:9)</p>
+        <p class="lgoal"><b>배움의 목표</b> — 성적·외모·인기·돈이 약속하는 것들이 왜 공허한지를 전도서를 통해 살펴보고, 스스로의 힘으로는 진정한 승리가 불가능함을 깨닫습니다.</p>
+      </div>
+
+      <div class="lecture">
+        <span class="lday">2일차 · 강의 3</span>
+        <h4>복음이 세상의 방식을 이기는 방법</h4>
+        <p class="verse-line">“세상에서는 너희가 환난을 당하나 담대하라 내가 세상을 이기었노라” (요 16:33)</p>
+        <p class="lgoal"><b>배움의 목표</b> — 십자가와 부활이 어떻게 세상의 방식을 이겼는지 이해하고, 경쟁이 아닌 섬김, 인정받음이 아닌 사랑함의 삶을 배웁니다.</p>
+      </div>
+
+      <div class="lecture">
+        <span class="lday">3일차 · 강의 4</span>
+        <h4>성화 — 하나님의 방식으로 사는 매일의 훈련</h4>
+        <p class="verse-line">“너희 몸을 하나님이 기뻐하시는 거룩한 산 제물로 드리라” (롬 12:1)</p>
+        <p class="lgoal"><b>배움의 목표</b> — 신앙의 성장이 단번에 완성되는 것이 아니라 매일의 선택과 훈련임을 이해하고, 말씀·기도·공동체라는 구체적인 삶의 계획을 세웁니다.</p>
+      </div>
+
+      <div class="subhead">저녁 집회 (저녁 시간)</div>
+      <p style="font-size:.9rem;color:var(--muted);">낮에 머리로 배운 것이 가슴의 체험으로 이어지는 시간입니다. 찬양과 말씀, 개인 기도와 소그룹 나눔으로 진행되며, 자녀가 하나님을 인격적으로 만나도록 돕습니다. 모든 결단과 기도는 강압 없이 자발적으로 이루어지며, 나눔 내용은 철저히 비밀이 보장됩니다.</p>
+      <div class="lecture" style="margin-top:14px;">
+        <span class="lday">1일차 저녁</span>
+        <h4>“나는 어느 나라 사람인가?”</h4>
+        <p class="lgoal">골로새서 1:13-14 — 우리가 이미 하나님 나라의 시민임을 확인하고, 무엇을 왕으로 섬기고 있는지 돌아봅니다.</p>
+      </div>
+      <div class="lecture">
+        <span class="lday">2일차 저녁</span>
+        <h4>“십자가가 세상을 이겼다”</h4>
+        <p class="lgoal">로마서 8:31-39 — 수련회의 가장 핵심적인 시간으로, 회개와 결단이 흐르는 예배입니다.</p>
+      </div>
+      <div class="lecture">
+        <span class="lday">3일차 · 파송 예배</span>
+        <h4>“하나님의 방식으로 세상으로 나가라”</h4>
+        <p class="lgoal">마태복음 5:13-16 — 수련회의 결론이자 진짜 시작으로, 세상의 빛과 소금으로 파송받는 예배입니다.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 일정 -->
+  <section class="section" id="schedule">
+    <div class="section-head">
+      <div class="eyebrow">Schedule</div>
+      <h2>일자별 주요 내용</h2>
+      <div class="rule"></div>
+    </div>
+    <div class="card">
+      <p style="margin-bottom:16px;">아래 일정은 자녀의 하루 흐름을 안내해 드리기 위한 것입니다. 현장 상황에 따라 시간은 조정될 수 있습니다.</p>
+      <div class="day-nav">
+        <button class="day-pill active" data-day="d1">1일차</button>
+        <button class="day-pill" data-day="d2">2일차</button>
+        <button class="day-pill" data-day="d3">3일차</button>
+      </div>
+
+      <div class="day-view active" id="d1">
+        <div class="day-title">1일차 — 나는 어느 나라 사람인가?</div>
+        <p class="day-desc">세상의 방식을 복음의 시선으로 직면하는 첫날입니다.</p>
+        <table class="timetable">
+          <thead><tr><th style="width:74px;">시간</th><th>프로그램</th></tr></thead>
+          <tbody>
+            <tr><td class="time">13:00</td><td>이동 및 입소 <span class="note">— 짐 정리, 팀 배정, 아이스브레이킹</span></td></tr>
+            <tr class="key"><td class="time">14:30</td><td class="prog">개회 예배 <span class="note">— 찬양 및 수련회 비전 선포</span></td></tr>
+            <tr class="key"><td class="time">15:30</td><td class="prog">교리 강의 1 <span class="note">— 하나님의 주권</span></td></tr>
+            <tr><td class="time">16:30</td><td>교리 레크레이션 <span class="note">— 팀 대항 토론 게임</span></td></tr>
+            <tr><td class="time">17:30</td><td>자유 시간 / 팀 친교 <span class="note">— 보물찾기 형식 미션</span></td></tr>
+            <tr><td class="time">19:00</td><td>저녁 식사</td></tr>
+            <tr class="key"><td class="time">20:00</td><td class="prog">저녁 집회 1 <span class="note">— 찬양 + 말씀 + 개인 기도</span></td></tr>
+            <tr><td class="time">21:30</td><td>소그룹 나눔</td></tr>
+            <tr><td class="time">22:30</td><td>취침</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="day-view" id="d2">
+        <div class="day-title">2일차 — 세상의 방식은 왜 무너지는가?</div>
+        <p class="day-desc">복음의 능력을 깊이 탐구하는 날로, 저녁에 회개와 결단의 예배가 있습니다.</p>
+        <table class="timetable">
+          <thead><tr><th style="width:74px;">시간</th><th>프로그램</th></tr></thead>
+          <tbody>
+            <tr><td class="time">07:00</td><td>아침 경건회 <span class="note">— 팀별 QT</span></td></tr>
+            <tr><td class="time">08:00</td><td>아침 식사</td></tr>
+            <tr class="key"><td class="time">09:00</td><td class="prog">교리 강의 2 <span class="note">— 전적 타락과 세상의 방식의 한계</span></td></tr>
+            <tr class="key"><td class="time">10:30</td><td class="prog">교리 강의 3 <span class="note">— 복음이 세상의 방식을 이기는 방법</span></td></tr>
+            <tr><td class="time">12:00</td><td>점심 식사</td></tr>
+            <tr><td class="time">13:30</td><td>교리 레크레이션 <span class="note">— 성경 퀴즈쇼 + 롤플레이</span></td></tr>
+            <tr><td class="time">15:30</td><td>팀 프로젝트 준비</td></tr>
+            <tr><td class="time">17:00</td><td>팀 발표 및 피드백</td></tr>
+            <tr><td class="time">19:00</td><td>저녁 식사</td></tr>
+            <tr class="key"><td class="time">20:00</td><td class="prog">저녁 집회 2 <span class="note">— 회개와 결단 예배</span></td></tr>
+            <tr><td class="time">22:00</td><td>소그룹 나눔</td></tr>
+            <tr><td class="time">23:00</td><td>취침</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="day-view" id="d3">
+        <div class="day-title">3일차 — 하나님의 방식으로 세상으로 나가라</div>
+        <p class="day-desc">배우고 경험한 것을 일상으로 이어가는 파송의 날입니다.</p>
+        <table class="timetable">
+          <thead><tr><th style="width:74px;">시간</th><th>프로그램</th></tr></thead>
+          <tbody>
+            <tr><td class="time">07:00</td><td>아침 경건회 <span class="note">— 팀별 QT</span></td></tr>
+            <tr><td class="time">08:00</td><td>아침 식사</td></tr>
+            <tr class="key"><td class="time">09:00</td><td class="prog">교리 강의 4 <span class="note">— 성화, 매일의 훈련</span></td></tr>
+            <tr><td class="time">10:30</td><td>개인 묵상 시간</td></tr>
+            <tr class="key"><td class="time">11:00</td><td class="prog">파송 예배 <span class="note">— 수련회의 클라이막스</span></td></tr>
+            <tr><td class="time">12:30</td><td>점심 식사</td></tr>
+            <tr><td class="time">13:30</td><td>귀가 준비 <span class="note">— 결단문 작성, 교사와 개인 기도</span></td></tr>
+            <tr><td class="time">14:30</td><td>출발</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- 준비물 -->
+  <section class="section" id="packing">
+    <div class="section-head">
+      <div class="eyebrow">Packing</div>
+      <h2>준비물 안내</h2>
+      <div class="rule"></div>
+    </div>
+    <div class="card">
+      <p>수련회는 신앙에 집중하는 시간입니다. 전자기기 사용은 최소화를 권장하며, 고가품은 가져오지 않도록 해주십시오.</p>
+      <div class="pack-cols" style="margin-top:18px;">
+        <div class="pack-col">
+          <h4>필수 지참물</h4>
+          <ul>
+            <li>성경책 (익숙한 번역본)</li>
+            <li>찬송가 또는 찬양집</li>
+            <li>필기도구 (노트, 펜)</li>
+            <li>세면도구 및 개인 위생용품</li>
+            <li>2박 3일 의류 및 속옷</li>
+            <li>운동화 (야외 활동용)</li>
+            <li>편안한 실내복 및 슬리퍼</li>
+            <li>개인 상비약 (복용 중인 약 포함)</li>
+            <li>침낭 또는 담요 (별도 공지 확인)</li>
+            <li>학생증 또는 신분증</li>
+          </ul>
+        </div>
+        <div class="pack-col">
+          <h4>권장 지참물</h4>
+          <ul>
+            <li>소액 용돈 (간식비 등)</li>
+            <li>개인 물통 (텀블러 권장)</li>
+            <li>얇은 겉옷 (실내 냉방 대비)</li>
+            <li>우비 또는 우산</li>
+            <li>선크림 (야외 활동 시)</li>
+          </ul>
+        </div>
+        <div class="pack-col avoid">
+          <h4>가져오지 말 것</h4>
+          <ul>
+            <li>고가 전자기기 (분실·파손 책임 불가)</li>
+            <li>과도한 현금 또는 귀중품</li>
+            <li>게임기, 태블릿 등 오락기기</li>
+            <li>불필요한 액세서리류</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 장소 -->
+  <section class="section" id="venue">
+    <div class="section-head">
+      <div class="eyebrow">Venue</div>
+      <h2>수련회 장소 안내</h2>
+      <div class="rule"></div>
+    </div>
+    <div class="card">
+      <dl class="info-grid">
+        <dt>장 소</dt><dd>새문안수양관 (Saemoonan Retreat Center)</dd>
+        <dt>주 소</dt><dd>경기도 가평군 조종면 운악청계로 333번길 172</dd>
+        <dt>연락처</dt><dd>031-585-5697</dd>
+      </dl>
+      <p style="margin-top:14px;">운악산 자락에 위치한 자연 속 수양관입니다. 한 팀만 단독으로 사용하는 방식으로 운영되어 집중적인 수련회가 가능합니다. 예배실·강의실·숙소·식당·산책로가 완비되어 있으며, 서울에서 약 1시간 30분 소요됩니다.</p>
+      <a class="map-link" href="https://map.naver.com/p/search/경기도 가평군 조종면 운악청계로 333번길 172" target="_blank" rel="noopener">지도에서 장소 보기 →</a>
+    </div>
+  </section>
+
+  <!-- 출발지 -->
+  <section class="section" id="depart">
+    <div class="section-head">
+      <div class="eyebrow">Departure</div>
+      <h2>서울 출발지 안내</h2>
+      <div class="rule"></div>
+    </div>
+    <div class="card">
+      <dl class="info-grid">
+        <dt>집결 장소</dt><dd>광화문광장 (세종대왕 동상 앞)</dd>
+        <dt>주 소</dt><dd>서울특별시 종로구 세종대로 172 (광화문광장)</dd>
+        <dt>오시는 길</dt><dd>지하철 5호선 광화문역 2번 출구 도보 3분 / 3호선 경복궁역 5번 출구 도보 5분</dd>
+      </dl>
+      <div class="map-note">
+        <strong>유의사항</strong> — 버스 출발 30분 전까지 도착해 주십시오. 출발 시간 이후에는 탑승이 불가합니다. 정확한 출발 시간은 별도 공지를 확인해 주시기 바랍니다.
+      </div>
+      <a class="map-link" href="https://map.naver.com/p/search/광화문광장 세종대왕 동상" target="_blank" rel="noopener">지도에서 집결 장소 보기 →</a>
+    </div>
+  </section>
+
+  <!-- 학부모님께 -->
+  <section class="section" id="parents">
+    <div class="section-head">
+      <div class="eyebrow">For Parents</div>
+      <h2>학부모님께 드리는 말씀</h2>
+      <div class="rule"></div>
+    </div>
+    <div class="card">
+      <ol class="notice-list">
+        <li>수련회 기간 중 자녀와의 연락은 긴급 상황 외에 자제해 주십시오. 집중적인 신앙 훈련 시간이 보호될 수 있도록 협조 부탁드립니다.</li>
+        <li>귀가 후 자녀의 이야기를 충분히 들어주시고 격려해 주십시오. 수련회에서 받은 결단이 가정에서도 이어질 수 있도록 함께 기도해 주십시오.</li>
+        <li>소그룹 안에서 나눈 기도 제목과 결단 내용은 철저히 비밀이 보장됩니다.</li>
+        <li>건강 상태나 특별한 주의사항이 있는 경우, 사전에 담당 교역자에게 반드시 알려주시기 바랍니다.</li>
+      </ol>
+    </div>
+    <div class="closing-note">
+      <div class="label">기도 부탁</div>
+      <p>이 수련회가 자녀들의 삶을 변화시키는<br>귀한 전환점이 되도록 함께 기도해 주시기 바랍니다.</p>
+      <div class="contact-row">
+        <span>수양관 연락처 <b>031-585-5697</b></span>
+        <span>건강·주의사항 문의 <b>담당 교역자</b></span>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  중고등부 여름 수련회 · 학부모 안내문 — 하나님 나라, 하나님의 방식으로
+</footer>
+
+<script>
+  const tabs=document.querySelectorAll('.tab');
+  const sections=document.querySelectorAll('.section');
+
+  function activate(target){
+    tabs.forEach(t=>t.classList.toggle('active',t.dataset.target===target));
+    sections.forEach(s=>s.classList.toggle('active',s.id===target));
+    window.scrollTo({top:0,behavior:'smooth'});
+  }
+
+  tabs.forEach(tab=>{
+    tab.addEventListener('click',()=>activate(tab.dataset.target));
+  });
+
+  // clicking the title returns to the home page
+  document.getElementById('homeBtn').addEventListener('click',()=>activate('intro'));
+
+  // main page menu cards
+  document.querySelectorAll('.menu-card').forEach(card=>{
+    card.addEventListener('click',()=>activate(card.dataset.go));
+  });
+
+  // day timetable switching within the schedule tab
+  const dayPills=document.querySelectorAll('.day-pill');
+  const dayViews=document.querySelectorAll('.day-view');
+  dayPills.forEach(pill=>{
+    pill.addEventListener('click',()=>{
+      const day=pill.dataset.day;
+      dayPills.forEach(p=>p.classList.toggle('active',p===pill));
+      dayViews.forEach(v=>v.classList.toggle('active',v.id===day));
+    });
+  });
+</script>
+</body>
+</html>
